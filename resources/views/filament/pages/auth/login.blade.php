@@ -1,6 +1,5 @@
 <div>
   <x-layouts::guest>
-    <img src="{{ asset('images/logo.png') }}" class="h-20 w-auto mx-auto mb-3">
     <h2 class="text-center mb-6 text-3xl">Login Personalizado</h2>
 
     <form wire:submit="login">
