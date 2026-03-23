@@ -2,6 +2,10 @@
   <x-layouts::guest>
     <h2 class="text-center mb-6 text-3xl">Login Personalizado</h2>
 
+    <div class="text-center underline mb-3 mt-3">
+      <a href="{{ route('filament.admin.auth.register') }}" wire:navigate>New User</a>
+    </div>
+
     <form wire:submit="login">
 
       <div>

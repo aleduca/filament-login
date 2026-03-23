@@ -3,7 +3,9 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Pages\Auth\Login;
+use App\Filament\Pages\Auth\Register;
 use App\Filament\Pages\Auth\RequestPasswordReset;
+use App\Filament\Pages\Auth\ResetPassword;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -35,11 +37,15 @@ class AdminPanelProvider extends PanelProvider
 			->brandLogo(asset('images/logo.png'))
 			->brandLogoHeight('3rem')
 			->brandName('Clube Full-Stack')
-			->passwordReset(RequestPasswordReset::class)
+			->passwordReset(
+				requestAction:RequestPasswordReset::class,
+				resetAction:ResetPassword::class
+			)
 			->spa()
 			->revealablePasswords(true)
 			->id('admin')
 			->path('admin')
+			->registration(Register::class)
 			->login(Login::class)
 			->colors([
 				'primary' => Color::Brand,
